@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SECANT_METHOD // V2.0_PRO_LAB</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+
+    <header class="header-brutal">
+        <div>
+            <h1>METODE_SECANT</h1>
+            <p class="subtitle">METODE NUMERIK INTERAKTIF BERBASIS WEB</p>
+        </div>
+        <div class="status-tag">
+            COMPUTATION_ENGINE: ACTIVE_
+        </div>
+    </header>
+
+    <main class="main-container">
+        
+        <div class="column-left">
+            
+            <section class="card bg-white">
+                <h2 class="badge bg-green">1. INTUISI_DASAR</h2>
+                <p class="text-desc">
+                    Metode Secant mendekati akar sejati dengan menarik garis potong (secant) melalui dua tebakan awal (<span class="highlight">x0</span> dan <span class="highlight">x1</span>) tanpa memerlukan fungsi turunan kalkulus.
+                </p>
+                <div class="formula-box">
+                    FORMULA ITERASI:<br>
+                    <span class="formula-text">x_new = x1 - ( f(x1) * (x1 - x0) ) / ( f(x1) - f(x0) )</span>
+                </div>
+            </section>
+
+            <section class="card bg-orange">
+                <h2 class="badge bg-white">2. INPUT_PARAMETER</h2>
+                
+                <div class="form-group">
+                    <label>FUNGSI MATEMATIKA f(x):</label>
+                    <input id="input-fx" type="text" value="x^3 - x - 2" placeholder="Contoh: x^2 - 4">
+                    <small>*Gunakan tanda ^ untuk pangkat. Contoh: x^3 - x - 2</small>
+                </div>
+
+                <div class="grid-2-col">
+                    <div class="form-group">
+                        <label>TEBAKAN X0:</label>
+                        <input id="input-x0" type="number" step="any" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label>TEBAKAN X1:</label>
+                        <input id="input-x1" type="number" step="any" value="2">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>TOLERANSI ERROR (ε):</label>
+                    <input id="input-error" type="number" step="any" value="0.0001">
+                </div>
+
+                <div class="form-group">
+                    <label>MAKSIMAL ITERASI:</label>
+                    <input id="input-max-iter" type="number" value="20">
+                </div>
+
+                <div class="progress-box">
+                    <div id="progress-fill"></div>
+                </div>
+
+                <button onclick="prosesMetodeSecant()" class="btn-brutal">
+                    JALANKAN_SIMULASI_>>
+                </button>
+            </section>
+        </div>
+
+        <div class="column-right">
+            
+            <section class="card bg-white">
+                <h2 class="badge bg-cyan">3. VISUALISASI_UTAMA</h2>
+                <div id="plot-area"></div>
+            </section>
+
+            <section class="dashboard">
+                <div class="stat-card">
+                    <h3>AKAR</h3>
+                    <span id="stat-root">-</span>
+                </div>
+                <div class="stat-card">
+                    <h3>ITERASI</h3>
+                    <span id="stat-iter">0</span>
+                </div>
+                <div class="stat-card">
+                    <h3>ERROR</h3>
+                    <span id="stat-error">-</span>
+                </div>
+                <div class="stat-card">
+                    <h3>TIME</h3>
+                    <span id="stat-time">-</span>
+                </div>
+                <div class="stat-card">
+                    <h3>STATUS</h3>
+                    <span id="stat-status">-</span>
+                </div>
+            </section>
+
+            <section class="card bg-white">
+                <h2 class="badge bg-yellow-light">4. PENURUNAN_ERROR_LOG</h2>
+                <div id="error-chart"></div>
+            </section>
+
+            <section class="card bg-white">
+                <h2 class="badge bg-purple">5. TABEL_ITERASI_OUTPUT</h2>
+                <div class="action-bar">
+                <button id="btn-download" onclick="downloadExcel()" class="btn-brutal-sm" disabled>
+                    DOWNLOAD_DATA_EXCEL [.CSV]_
+                </button>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Iterasi (n)</th>
+                                <th>x0</th>
+                                <th>x1</th>
+                                <th>x_baru</th>
+                                <th>f(x_baru)</th>
+                                <th>Error Absolute</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <tr>
+                                <td colspan="6" class="table-placeholder">Menunggu eksekusi mesin komputasi...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="kesimpulan-box" class="hidden"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer-brutal">
+        Made By Muhammad Malik Abdul Aziz, Fauzan Mubarok P, Bagas Satya Anindhita // TUGAS_METODE_NUMERIK // 2026
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
